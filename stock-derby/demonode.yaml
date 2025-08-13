@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-nodejs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-nodejs
+  template:
+    metadata:
+      labels:
+        app: demo-nodejs
+    spec:
+      serviceAccountName: ecr-access-sa-quanto
+      containers:
+        - name: demo-nodejs
+          image: 443752888136.dkr.ecr.ap-south-1.amazonaws.com/simple-node-expressjs:latest
+          ports:
+            - containerPort: 3000
+          volumeMounts:
+            - name: secrets-store-inline
+              mountPath: "/mnt/secrets-store"
+              readOnly: true
+      volumes:
+        - name: secrets-store-inline
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: aws-secrets-provider-demo-nodejs

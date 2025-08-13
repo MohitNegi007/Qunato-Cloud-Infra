@@ -1,0 +1,16 @@
+# Terraform local files
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfstate.*
+crash.log
+
+# Ignore Terraform CLI local cache
+.terraform.lock.hcl
+
+# OS-specific junk
+.DS_Store
+
+# Logs
+*.log
+
